@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цэг цэглэлийн үүрэг — Монгол хэлний цахим хичээл ба ирц бүртгэл</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --parchment: #f4ead5;
+      --parchment-dark: #e6d6b5;
+      --card-inner: #fbf5e8;
+      --indigo: #1b2a4a;
+      --indigo-deep: #111b30;
+      --gold: #c59b27;
+      --vermilion: #9e2a2b;
+      --ink: #231f1a;
+      --muted: #5c5246;
+      --success: #2d6a4f;
+      --warning: #b07d16;
+      --error: #9e2a2b;
+      --border: rgba(197, 155, 39, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Roboto Slab', Georgia, serif;
+      background-color: var(--indigo-deep);
+      color: var(--ink);
+      line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(197, 155, 39, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 85%, rgba(158, 42, 43, 0.14), transparent 45%);
+      min-height: 100vh;
+    }
+
+    .top-ornament {
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--gold) 0px,
+        var(--gold) 14px,
+        var(--vermilion) 14px,
+        var(--vermilion) 28px,
+        var(--indigo) 28px,
+        var(--indigo) 42px
+      );
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    header {
+      background: linear-gradient(160deg, var(--indigo) 0%, var(--indigo-deep) 100%);
+      color: var(--parchment);
+      padding: 2.2rem 1.25rem 2rem;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    header::before {
+      content: "❖ ❖ ❖";
+      display: block;
+      color: var(--gold);
+      letter-spacing: 0.6rem;
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.16);
+      border: 1px solid var(--gold);
+      color: #f7df94;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', 'Roboto Slab', serif;
+      font-size: clamp(1.9rem, 5vw, 2.9rem);
+      font-weight: 700;
+      color: #fff8e7;
+      margin-bottom: 0.55rem;
+    }
+
+    .subtitle {
+      max-width: 700px;
+      margin: 0 auto 1.2rem;
+      color: #dfd3b8;
+      font-size: 0.96rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    nav button {
+      background: rgba(244, 234, 213, 0.1);
+      color: var(--parchment);
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+
+    nav button:hover,
+    nav button.active {
+      background: var(--gold);
+      color: var(--indigo-deep);
+      font-weight: 700;
+      border-color: var(--gold);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 1.8rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--parchment);
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 1.65rem;
+      margin-bottom: 1.65rem;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 4px rgba(197, 155, 39, 0.14);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-num {
+      background: var(--vermilion);
+      color: #fff8e7;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      border: 1px solid var(--gold);
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--indigo);
+    }
+
+    /* Ирц бүртгэл */
+    .attendance-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .stat-pill {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--indigo);
+    }
+
+    .attendance-form {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr auto;
+      gap: 0.65rem;
+      background: var(--card-inner);
+      padding: 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 1.1rem;
+    }
+
+    .attendance-form input,
+    .attendance-form select,
+    .student-select {
+      padding: 0.62rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid rgba(27, 42, 74, 0.3);
+      background: #fffdf8;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .attendance-form input:focus,
+    .attendance-form select:focus,
+    .student-select:focus {
+      outline: none;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 2px rgba(27, 42, 74, 0.14);
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff8e7;
+      border: 1px solid var(--gold);
+      padding: 0.62rem 1.15rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--vermilion);
+    }
+
+    .btn-secondary {
+      background: var(--card-inner);
+      color: var(--indigo);
+      border: 1px solid var(--indigo);
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background: var(--indigo);
+      color: #fff8e7;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--indigo);
+      color: #fff8e7;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid rgba(197, 155, 39, 0.25);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .status-present {
+      background: rgba(45, 106, 79, 0.16);
+      color: #1b4332;
+      border-color: rgba(45, 106, 79, 0.4);
+    }
+
+    .status-late {
+      background: rgba(176, 125, 22, 0.18);
+      color: #6e4c07;
+      border-color: rgba(176, 125, 22, 0.45);
+    }
+
+    .status-excused {
+      background: rgba(27, 42, 74, 0.12);
+      color: var(--indigo);
+      border-color: rgba(27, 42, 74, 0.35);
+    }
+
+    .del-btn {
+      background: transparent;
+      border: 1px solid rgba(158, 42, 43, 0.4);
+      color: var(--vermilion);
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .del-btn:hover {
+      background: var(--vermilion);
+      color: #fff;
+    }
+
+    .table-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .hint-text {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Үндсэн дүрэм */
+    .grid-rules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .rule-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--indigo);
+      border-radius: 8px;
+      padding: 1.05rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .rule-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(27, 42, 74, 0.12);
+    }
+
+    .rule-symbol {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--vermilion);
+      margin-bottom: 0.3rem;
+    }
+
+    .rule-title {
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 0.35rem;
+      font-size: 1rem;
+    }
+
+    .rule-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .example-tag {
+      background: var(--parchment-dark);
+      padding: 0.5rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--ink);
+      border-left: 3px solid var(--gold);
+    }
+
+    /* Интерактив жишээ */
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .chip-btn {
+      background: var(--card-inner);
+      border: 1px solid var(--indigo);
+      color: var(--indigo);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.86rem;
+      transition: all 0.2s ease;
+    }
+
+    .chip-btn.active,
+    .chip-btn:hover {
+      background: var(--indigo);
+      color: #fff8e7;
+    }
+
+    .lab-panel {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem;
+    }
+
+    .sentence-display {
+      font-size: 1.12rem;
+      padding: 0.85rem 1rem;
+      background: var(--parchment);
+      border-radius: 6px;
+      border: 1px dashed var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .highlight-mark {
+      background: rgba(158, 42, 43, 0.15);
+      color: var(--vermilion);
+      font-weight: 700;
+      padding: 0.05rem 0.3rem;
+      border-radius: 4px;
+    }
+
+    .explanation {
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    /* Тест хэсэг */
+    .quiz-student-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-item {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.05rem;
+      margin-bottom: 0.95rem;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      color: var(--indigo);
+    }
+
+    .options {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .option-btn {
+      text-align: left;
+      background: var(--parchment);
+      border: 1px solid rgba(27, 42, 74, 0.25);
+      padding: 0.6rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--indigo);
+      background: #efe2c6;
+    }
+
+    .option-btn.correct {
+      background: rgba(45, 106, 79, 0.18);
+      border-color: var(--success);
+      color: #1b4332;
+      font-weight: 600;
+    }
+
+    .option-btn.wrong {
+      background: rgba(158, 42, 43, 0.16);
+      border-color: var(--error);
+      color: #6a1b1b;
+    }
+
+    .feedback {
+      margin-top: 0.5rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    .score-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer {
+      text-align: center;
+      color: #cbbd9f;
+      font-size: 0.84rem;
+      padding: 1.4rem 1rem 2.4rem;
+    }
+
+    @media (max-width: 680px) {
+      .attendance-form {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-ornament"></div>
+
+  <header>
+    <div class="badge">ЕБС-ИЙН МОНГОЛ ХЭЛНИЙ ЦАХИМ ХИЧЭЭЛ</div>
+    <h1>Цэг цэглэлийн үүрэг</h1>
+    <p class="subtitle">
+      Хичээлийн ирцээ бүртгүүлж, монгол хэлний бичгийн найруулга дахь цэг тэмдэг ба олон цэгийн (...) үүргийг судалж, интерактив жишээ болон тестээр мэдлэгээ бататгая.
+    </p>
+    <nav aria-label="Хичээлийн хэсгүүд">
+      <button class="active" onclick="scrollToSection('attendance', this)">Ирц ба бүртгэл</button>
+      <button onclick="scrollToSection('rules', this)">Үндсэн дүрэм</button>
+      <button onclick="scrollToSection('lab', this)">Жишээ шинжилгээ</button>
+      <button onclick="scrollToSection('quiz', this)">Мэдлэг сорих тест</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 0. Ирц бүртгэл -->
+    <section id="attendance" class="card">
+      <div class="card-header">
+        <div class="card-title-wrap">
+          <div class="card-num">I</div>
+          <h2>Сурагчдын ирц ба хичээлийн бүртгэл</h2>
+        </div>
+        <div class="attendance-stats" id="attendance-stats"></div>
+      </div>
+
+      <form class="attendance-form" onsubmit="registerStudent(event)">
+        <input
+          type="text"
+          id="student-name"
+          placeholder="Сурагчийн овог, нэр (Жишээ: Б. Тэмүүлэн)"
+          required
+        />
+        <select id="student-class" aria-label="Анги бүлэг">
+          <option value="8-р анги">8-р анги</option>
+          <option value="9-р анги" selected>9-р анги</option>
+          <option value="10-р анги">10-р анги</option>
+          <option value="11-р анги">11-р анги</option>
+          <option value="12-р анги">12-р анги</option>
+        </select>
+        <button type="submit" class="btn-primary">Хичээлд ирснээр бүртгүүлэх</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Сурагчийн нэр</th>
+              <th>Анги</th>
+              <th>Ирсэн цаг</th>
+              <th>Төлөв</th>
+              <th>Тестийн оноо</th>
+              <th>Үйлдэл</th>
+            </tr>
+          </thead>
+          <tbody id="attendance-body"></tbody>
+        </table>
+      </div>
+
+      <div class="table-actions">
+        <span class="
